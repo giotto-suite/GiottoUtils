@@ -131,7 +131,7 @@ test_that("disk_full installs the pipeline from the disk branches", {
     )
     runiverse <- c(
         "tilework", "GiottoKernels", "GiottoIngest", "smotifrs", "smotif",
-        "edgeicgrs", "edgeicg", "cosmxscan", "spatialDWLS", "sedonadb"
+        "edgeicgrs", "edgeicg", "cosmxscan", "spatialDWLS", "sedonadb", "blosc"
     )
     for (x in github) {
         expect_true(any(grepl(x, installs, fixed = TRUE)), info = x)
