@@ -66,6 +66,9 @@
 - [`lifecycle_badge()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/lifecycle_badge.md)
   : lifecycle badge
 
+- [`local_dt_threads()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/local_dt_threads.md)
+  : Set data.table threads for the calling function
+
 - [`local_seed()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/local_seed.md)
   : Set a seed local to a call
 

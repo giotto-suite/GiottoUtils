@@ -58,7 +58,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">GiottoUtils</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.2.11</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.2.12</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,6 +87,19 @@
       <small>Source: <a href="https://github.com/giotto-suite/Giotto/blob/website/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.12" id="giottoutils-0212">GiottoUtils 0.2.12<a class="anchor" aria-label="anchor" href="#giottoutils-0212"></a></h2>
+<div class="section level3">
+<h3 id="new-0-2-12">New<a class="anchor" aria-label="anchor" href="#new-0-2-12"></a></h3>
+<ul><li>
+<code><a href="../reference/local_dt_threads.html">local_dt_threads()</a></code> sets the number of data.table threads until the calling function exits.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-0-2-12">Changes<a class="anchor" aria-label="anchor" href="#changes-0-2-12"></a></h3>
+<ul><li>
+<code><a href="../reference/lapply_flex.html">lapply_flex()</a></code> gives each parallel worker at most its share of the session’s data.table threads. A worker session started with data.table’s default (half the cores), so with several workers data.table oversubscribed the CPU and could stall.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.11" id="giottoutils-0211">GiottoUtils 0.2.11<a class="anchor" aria-label="anchor" href="#giottoutils-0211"></a></h2>
 <div class="section level3">

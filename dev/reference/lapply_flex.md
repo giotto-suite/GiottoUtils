@@ -57,6 +57,12 @@ lapply_flex(
 
 list
 
+## Details
+
+In parallel, each worker uses at most its share of the session's
+data.table threads (see
+[`local_dt_threads()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/local_dt_threads.md)).
+
 ## Examples
 
 ``` r

@@ -153,7 +153,7 @@ specific path to the logfile is stored within the
 vmsg(.v = "log", "Write this to a logfile in tempdir")
 ```
 
-    ## Logging to:/tmp/Rtmp112rTh/giotto_20261128_1.txt
+    ## Logging to:/tmp/RtmpDlWvxN/giotto_20261128_1.txt
 
 To read the log items, use
 [`giottoReadLog()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/giottoReadLog.md).
@@ -163,7 +163,7 @@ To read the log items, use
 giottoReadLog()
 ```
 
-    ## [1] " (2026-11-28 14:54:37) Write this to a logfile in tempdir"
+    ## [1] " (2026-11-28 16:23:08) Write this to a logfile in tempdir"
 
 You can start a new logfile using
 [`giottoNewLog()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/giottoNewLog.md)
@@ -233,7 +233,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] GiottoUtils_0.2.11 BiocStyle_2.40.0  
+    ## [1] GiottoUtils_0.2.12 BiocStyle_2.40.0  
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] vctrs_0.7.3         cli_3.6.6           knitr_1.52         
