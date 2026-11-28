@@ -10,6 +10,8 @@
 
 ### Changes
 
+- `suite_install(ref = "disk_full")` also installs *blosc*, which
+  GiottoDisk needs to read Xenium and Atera zarr archives.
 - [`lapply_flex()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/lapply_flex.md)
   gives each parallel worker at most its share of the session’s
   data.table threads. A worker session started with data.table’s default
