@@ -83,10 +83,10 @@ version.
 ## ref `"disk"`, `giottodisk`, or `gsource`
 
 The on-disk build set. Installs the `gsource` branches that *GiottoDisk*
-builds against, *GiottoDisk* itself from its `dev` integration branch,
-and *GiottoLens* from its default branch. This is the only ref
-*GiottoDisk* and *GiottoLens* are compatible with, so requesting either
-with any other ref switches to this one.  
+builds against, *GiottoDisk* and *GiottoConnect* from their `dev`
+branches, and *GiottoLens* from its default branch. This is the only ref
+*GiottoDisk*, *GiottoConnect* and *GiottoLens* are compatible with, so
+requesting any of them with another ref switches to this one.  
 *GiottoData* and *GiottoDB* have no `gsource` branch and install from
 their default branch. Neither is part of the *GiottoDisk* dependency
 chain, so they are only installed when asked for by name.
@@ -94,9 +94,11 @@ chain, so they are only installed when asked for by name.
 ## ref `"disk_full"`
 
 The whole on-disk pipeline, from the same branches as `"disk"`. Adds
-*GiottoDisk*, *GiottoLens* and the optional packages that speed up or
-extend it (*GiottoKernels*, *GiottoIngest*, *smotif*, *smotifrs*,
-*cosmxscan*, *spatialDWLS* and *sedonadb*) to `modules`.
+*GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the
+optional packages that speed up or extend it (*GiottoKernels*,
+*GiottoIngest*, *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*,
+*cosmxscan*, *spatialDWLS* and *sedonadb*) to `modules`. This is
+everything the Giotto Suite tutorials use.
 
 ## Non-suite packages
 

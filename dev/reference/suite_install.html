@@ -195,10 +195,10 @@ version.</p>
 
 
 <p>The on-disk build set. Installs the <code>gsource</code> branches that <em>GiottoDisk</em>
-builds against, <em>GiottoDisk</em> itself from its <code>dev</code> integration branch, and
-<em>GiottoLens</em> from its default branch. This is the only ref <em>GiottoDisk</em> and
-<em>GiottoLens</em> are compatible with, so requesting either with any other ref
-switches to this one.<br><em>GiottoData</em> and <em>GiottoDB</em> have no <code>gsource</code> branch and install from their
+builds against, <em>GiottoDisk</em> and <em>GiottoConnect</em> from their <code>dev</code> branches,
+and <em>GiottoLens</em> from its default branch. This is the only ref <em>GiottoDisk</em>,
+<em>GiottoConnect</em> and <em>GiottoLens</em> are compatible with, so requesting any of
+them with another ref switches to this one.<br><em>GiottoData</em> and <em>GiottoDB</em> have no <code>gsource</code> branch and install from their
 default branch. Neither is part of the <em>GiottoDisk</em> dependency chain, so
 they are only installed when asked for by name.</p>
     </div>
@@ -207,9 +207,10 @@ they are only installed when asked for by name.</p>
 
 
 <p>The whole on-disk pipeline, from the same branches as <code>"disk"</code>. Adds
-<em>GiottoDisk</em>, <em>GiottoLens</em> and the optional packages that speed up or extend
-it (<em>GiottoKernels</em>, <em>GiottoIngest</em>, <em>smotif</em>, <em>smotifrs</em>, <em>cosmxscan</em>,
-<em>spatialDWLS</em> and <em>sedonadb</em>) to <code>modules</code>.</p>
+<em>GiottoData</em>, <em>GiottoDisk</em>, <em>GiottoConnect</em>, <em>GiottoLens</em> and the optional
+packages that speed up or extend it (<em>GiottoKernels</em>, <em>GiottoIngest</em>,
+<em>smotif</em>, <em>smotifrs</em>, <em>edgeicg</em>, <em>edgeicgrs</em>, <em>cosmxscan</em>, <em>spatialDWLS</em> and
+<em>sedonadb</em>) to <code>modules</code>. This is everything the Giotto Suite tutorials use.</p>
     </div>
     <div class="section level2">
     <h2 id="non-suite-packages">Non-suite packages<a class="anchor" aria-label="anchor" href="#non-suite-packages"></a></h2>
