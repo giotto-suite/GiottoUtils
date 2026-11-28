@@ -1,3 +1,12 @@
+# GiottoUtils 0.2.12
+
+## New
+- `local_dt_threads()` sets the number of data.table threads until the calling function exits.
+
+## Changes
+- `lapply_flex()` gives each parallel worker at most its share of the session's data.table threads. A worker session started with data.table's default (half the cores), so with several workers data.table oversubscribed the CPU and could stall.
+
+
 # GiottoUtils 0.2.11
 
 ## New

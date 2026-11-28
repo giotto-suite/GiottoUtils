@@ -41,6 +41,10 @@ list
 \description{
 lapply_flex
 }
+\details{
+In parallel, each worker uses at most its share of the session's
+data.table threads (see \code{\link[=local_dt_threads]{local_dt_threads()}}).
+}
 \examples{
 lapply_flex(list(x = 1, y = 2), FUN = log)
 
