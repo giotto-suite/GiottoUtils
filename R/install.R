@@ -79,8 +79,9 @@ suite_packages <- function(type = "core") {
 #' The whole on-disk pipeline, from the same branches as `"disk"`. Adds
 #' *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the optional
 #' packages that speed up or extend it (*GiottoKernels*, *GiottoIngest*,
-#' *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*, *cosmxscan*, *spatialDWLS* and
-#' *sedonadb*) to `modules`. This is everything the Giotto Suite tutorials use.
+#' *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*, *cosmxscan*, *spatialDWLS*,
+#' *sedonadb* and *blosc*, which reads zarr archives) to `modules`. This is
+#' everything the Giotto Suite tutorials use.
 #' @section Non-suite packages:
 #' *arrow*, *tilework* and the optional packages listed under `"disk_full"` can
 #' be requested as `modules` under any ref. With `suite_deps = TRUE`, *arrow*
@@ -268,14 +269,15 @@ suite_install <- function(
     edgeicg = "r-universe:drieslab/edgeicg",
     cosmxscan = "r-universe:drieslab/cosmxscan",
     spatialDWLS = "r-universe:drieslab/spatialDWLS",
-    sedonadb = "r-universe:apache/sedonadb"
+    sedonadb = "r-universe:apache/sedonadb",
+    blosc = "r-universe:cran/blosc"
 )
 
 # added to `modules` by ref = "disk_full"
 .disk_full_modules <- c(
     "GiottoData", "GiottoDisk", "GiottoConnect", "GiottoLens", "GiottoKernels",
     "GiottoIngest", "smotifrs", "smotif", "edgeicgrs", "edgeicg", "cosmxscan",
-    "spatialDWLS", "sedonadb"
+    "spatialDWLS", "sedonadb", "blosc"
 )
 
 .mainrefs <- c(
@@ -346,6 +348,7 @@ suite_install <- function(
     "cosmxscan",
     "spatialDWLS",
     "sedonadb",
+    "blosc",
     "GiottoDisk",
     "GiottoConnect",
     "GiottoLens"
