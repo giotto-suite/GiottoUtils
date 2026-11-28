@@ -11,6 +11,8 @@
 #' @param fun deprecated. Backwards compatibility for FUN
 #' @param cores deprecated
 #' @param ... other arguments to pass
+#' @details In parallel, each worker uses at most its share of the session's
+#' data.table threads (see [local_dt_threads()]).
 #' @keywords internal
 #' @returns list
 #' @examples
@@ -45,7 +47,7 @@ lapply_flex <- function(
             package_check("future", repository = "CRAN")
             .check_future_parallel_plan()
             future.apply::future_lapply(
-                X = X, FUN = FUN,
+                X = X, FUN = .dt_share_threads(FUN, future::nbrOfWorkers()),
                 future.seed = future.seed, ...
             )
         },
@@ -57,7 +59,9 @@ lapply_flex <- function(
                 bpparam <- giotto_bpparam()
             }
             BiocParallel::bplapply(
-                X = X, FUN = FUN, BPPARAM = bpparam, ...
+                X = X,
+                FUN = .dt_share_threads(FUN, BiocParallel::bpnworkers(bpparam)),
+                BPPARAM = bpparam, ...
             )
         }
     )
