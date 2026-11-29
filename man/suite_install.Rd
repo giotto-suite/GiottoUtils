@@ -89,8 +89,8 @@ The whole on-disk pipeline, from the same branches as \code{"disk"}. Adds
 \emph{GiottoData}, \emph{GiottoDisk}, \emph{GiottoConnect}, \emph{GiottoLens} and the optional
 packages that speed up or extend it (\emph{GiottoKernels}, \emph{GiottoIngest},
 \emph{smotif}, \emph{smotifrs}, \emph{edgeicg}, \emph{edgeicgrs}, \emph{cosmxscan}, \emph{spatialDWLS},
-\emph{sedonadb} and \emph{blosc}, which reads zarr archives) to \code{modules}. This is
-everything the Giotto Suite tutorials use.
+\emph{spatialHMRF}, \emph{sedonadb} and \emph{blosc}, which reads zarr archives) to
+\code{modules}. This is everything the Giotto Suite tutorials use.
 }
 
 \section{Non-suite packages}{
