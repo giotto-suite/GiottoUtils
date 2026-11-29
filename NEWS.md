@@ -6,6 +6,7 @@
 ## Changes
 - `suite_install(ref = "disk_full")` also installs *blosc*, which GiottoDisk needs to read Xenium and Atera zarr archives.
 - `suite_install(ref = "disk_full")` also installs *spatialHMRF*, which `Giotto::runHMRF()` uses for spatial domains.
+- `suite_install(ref = "disk_full")` also installs *lrmap* and its optional Rust backend *lrmaprs*, which `Giotto::spatCellCellcom()` uses for ligand-receptor co-location.
 - `lapply_flex()` gives each parallel worker at most its share of the session's data.table threads. A worker session started with data.table's default (half the cores), so with several workers data.table oversubscribed the CPU and could stall.
 
 
