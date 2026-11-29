@@ -80,8 +80,8 @@ suite_packages <- function(type = "core") {
 #' *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the optional
 #' packages that speed up or extend it (*GiottoKernels*, *GiottoIngest*,
 #' *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*, *cosmxscan*, *spatialDWLS*,
-#' *spatialHMRF*, *sedonadb* and *blosc*, which reads zarr archives) to
-#' `modules`. This is everything the Giotto Suite tutorials use.
+#' *spatialHMRF*, *lrmap*, *lrmaprs*, *sedonadb* and *blosc*, which reads zarr
+#' archives) to `modules`. This is everything the Giotto Suite tutorials use.
 #' @section Non-suite packages:
 #' *arrow*, *tilework* and the optional packages listed under `"disk_full"` can
 #' be requested as `modules` under any ref. With `suite_deps = TRUE`, *arrow*
@@ -270,6 +270,8 @@ suite_install <- function(
     cosmxscan = "r-universe:drieslab/cosmxscan",
     spatialDWLS = "r-universe:drieslab/spatialDWLS",
     spatialHMRF = "r-universe:drieslab/spatialHMRF",
+    lrmaprs = "r-universe:drieslab/lrmaprs",
+    lrmap = "r-universe:drieslab/lrmap",
     sedonadb = "r-universe:apache/sedonadb",
     blosc = "r-universe:cran/blosc"
 )
@@ -278,7 +280,7 @@ suite_install <- function(
 .disk_full_modules <- c(
     "GiottoData", "GiottoDisk", "GiottoConnect", "GiottoLens", "GiottoKernels",
     "GiottoIngest", "smotifrs", "smotif", "edgeicgrs", "edgeicg", "cosmxscan",
-    "spatialDWLS", "spatialHMRF", "sedonadb", "blosc"
+    "spatialDWLS", "spatialHMRF", "lrmaprs", "lrmap", "sedonadb", "blosc"
 )
 
 .mainrefs <- c(
@@ -349,6 +351,8 @@ suite_install <- function(
     "cosmxscan",
     "spatialDWLS",
     "spatialHMRF",
+    "lrmaprs",
+    "lrmap",
     "sedonadb",
     "blosc",
     "GiottoDisk",
