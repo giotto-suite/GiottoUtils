@@ -97,9 +97,9 @@ The whole on-disk pipeline, from the same branches as `"disk"`. Adds
 *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the
 optional packages that speed up or extend it (*GiottoKernels*,
 *GiottoIngest*, *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*,
-*cosmxscan*, *spatialDWLS*, *spatialHMRF*, *sedonadb* and *blosc*, which
-reads zarr archives) to `modules`. This is everything the Giotto Suite
-tutorials use.
+*cosmxscan*, *spatialDWLS*, *spatialHMRF*, *lrmap*, *lrmaprs*,
+*sedonadb* and *blosc*, which reads zarr archives) to `modules`. This is
+everything the Giotto Suite tutorials use.
 
 ## Non-suite packages
 

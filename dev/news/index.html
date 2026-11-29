@@ -101,6 +101,8 @@
 <li>
 <code>suite_install(ref = "disk_full")</code> also installs <em>spatialHMRF</em>, which <code>Giotto::runHMRF()</code> uses for spatial domains.</li>
 <li>
+<code>suite_install(ref = "disk_full")</code> also installs <em>lrmap</em> and its optional Rust backend <em>lrmaprs</em>, which <code>Giotto::spatCellCellcom()</code> uses for ligand-receptor co-location.</li>
+<li>
 <code><a href="../reference/lapply_flex.html">lapply_flex()</a></code> gives each parallel worker at most its share of the session’s data.table threads. A worker session started with data.table’s default (half the cores), so with several workers data.table oversubscribed the CPU and could stall.</li>
 </ul></div>
 </div>
