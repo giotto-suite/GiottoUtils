@@ -4,6 +4,7 @@
 - `local_dt_threads()` sets the number of data.table threads until the calling function exits.
 
 ## Changes
+- `suite_install(ref = "disk")` and `"disk_full"` install *GiottoData* from its `dev` branch. Its default branch still calls a Giotto function those refs no longer provide, so its SODB loaders failed.
 - `suite_install(ref = "disk_full")` also installs *blosc*, which GiottoDisk needs to read Xenium and Atera zarr archives.
 - `suite_install(ref = "disk_full")` also installs *spatialHMRF*, which `Giotto::runHMRF()` uses for spatial domains.
 - `suite_install(ref = "disk_full")` also installs *lrmap* and its optional Rust backend *lrmaprs*, which `Giotto::spatCellCellcom()` uses for ligand-receptor co-location.

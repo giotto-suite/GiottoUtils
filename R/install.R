@@ -72,9 +72,10 @@ suite_packages <- function(type = "core") {
 #' and *GiottoLens* from its default branch. This is the only ref *GiottoDisk*,
 #' *GiottoConnect* and *GiottoLens* are compatible with, so requesting any of
 #' them with another ref switches to this one.\cr
-#' *GiottoData* and *GiottoDB* have no `gsource` branch and install from their
-#' default branch. Neither is part of the *GiottoDisk* dependency chain, so
-#' they are only installed when asked for by name.
+#' *GiottoData* and *GiottoDB* have no `gsource` branch. *GiottoData* installs
+#' from its `dev` branch, which tracks the `gsource` packages, and *GiottoDB*
+#' from its default branch. Neither is part of the *GiottoDisk* dependency
+#' chain, so they are only installed when asked for by name.
 #' @section ref `"disk_full"`:
 #' The whole on-disk pipeline, from the same branches as `"disk"`. Adds
 #' *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the optional
@@ -308,7 +309,7 @@ suite_install <- function(
     GiottoClass = "giotto-suite/GiottoClass@gsource",
     GiottoVisuals = "giotto-suite/GiottoVisuals@gsource",
     Giotto = "giotto-suite/Giotto@gsource",
-    GiottoData = "giotto-suite/GiottoData", # no gsource branch
+    GiottoData = "giotto-suite/GiottoData@dev", # no gsource branch
     GiottoDB = "giotto-suite/GiottoDB", # no gsource branch
     GiottoDisk = "giotto-suite/GiottoDisk@dev",
     GiottoConnect = "giotto-suite/GiottoConnect@dev",

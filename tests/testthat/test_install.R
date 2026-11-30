@@ -126,7 +126,7 @@ test_that("disk_full installs the pipeline from the disk branches", {
     installs <- grep("install_github|install\\.packages", msgs, value = TRUE)
     github <- c(
         "GiottoUtils@dev", "GiottoClass@gsource", "GiottoVisuals@gsource",
-        "Giotto@gsource", "giotto-suite/GiottoData,", "GiottoDisk@dev",
+        "Giotto@gsource", "GiottoData@dev", "GiottoDisk@dev",
         "GiottoConnect@dev", "giotto-suite/GiottoLens,"
     )
     runiverse <- c(

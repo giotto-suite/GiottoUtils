@@ -78,9 +78,10 @@ builds against, \emph{GiottoDisk} and \emph{GiottoConnect} from their \code{dev}
 and \emph{GiottoLens} from its default branch. This is the only ref \emph{GiottoDisk},
 \emph{GiottoConnect} and \emph{GiottoLens} are compatible with, so requesting any of
 them with another ref switches to this one.\cr
-\emph{GiottoData} and \emph{GiottoDB} have no \code{gsource} branch and install from their
-default branch. Neither is part of the \emph{GiottoDisk} dependency chain, so
-they are only installed when asked for by name.
+\emph{GiottoData} and \emph{GiottoDB} have no \code{gsource} branch. \emph{GiottoData} installs
+from its \code{dev} branch, which tracks the \code{gsource} packages, and \emph{GiottoDB}
+from its default branch. Neither is part of the \emph{GiottoDisk} dependency
+chain, so they are only installed when asked for by name.
 }
 
 \section{ref \code{"disk_full"}}{
