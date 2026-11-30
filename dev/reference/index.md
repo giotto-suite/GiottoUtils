@@ -109,10 +109,6 @@
 - [`require_depth()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/require_depth.md)
   : Coerce to AT LEAST specified nesting depth
 
-- [`to_scipy_sparse()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/scipy_sparse.md)
-  [`from_scipy_sparse()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/scipy_sparse.md)
-  : Convert between Matrix and scipy sparse representations
-
 - [`` `%null%` ``](https://giotto-suite.github.io/GiottoUtils/dev/reference/set_if.md)
   [`` `%na%` ``](https://giotto-suite.github.io/GiottoUtils/dev/reference/set_if.md)
   [`` `%none%` ``](https://giotto-suite.github.io/GiottoUtils/dev/reference/set_if.md)

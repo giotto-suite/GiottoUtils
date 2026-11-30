@@ -2,6 +2,12 @@
 
 ## GiottoUtils 0.2.12
 
+### Breaking changes
+
+- `to_scipy_sparse()` and `from_scipy_sparse()` are removed. Nothing in
+  Giotto Suite used them; reticulate converts sparse matrices to and
+  from scipy itself.
+
 ### New
 
 - [`local_dt_threads()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/local_dt_threads.md)
@@ -291,9 +297,8 @@
   utility function for streamlining code
 - [`print_list()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/print_list.md)
   for pretty printing of list-like objects
-- [`from_scipy_sparse()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/scipy_sparse.md)
-  for conversion from scipy `csr` and `csc` to Matrix `dgCMatrix` and
-  `dgRMatrix`
+- `from_scipy_sparse()` for conversion from scipy `csr` and `csc` to
+  Matrix `dgCMatrix` and `dgRMatrix`
 
 ### Changes
 
@@ -341,8 +346,8 @@
 
 ### New
 
-- [`to_scipy_sparse()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/scipy_sparse.md)
-  conversion of R matrices to scipy sparse representations
+- `to_scipy_sparse()` conversion of R matrices to scipy sparse
+  representations
 
 ## GiottoUtils 0.1.4 (2024/02/05)
 
