@@ -195,7 +195,8 @@ Python installation in option <code>giotto.py_python</code>.</p></dd>
 instead of a uv environment (its packages are then the user's own
 responsibility). <code>NULL</code> (default) uses option <code>giotto.py_python</code>, either
 one path for every tool or a named list of paths per tool (<code>name</code>), and
-otherwise a uv environment.</p></dd>
+otherwise a uv environment. With <code>RETICULATE_PYTHON</code> set, reticulate
+uses that Python and ignores <code>requirements</code>; <code>py_run()</code> then warns.</p></dd>
 
 
 <dt id="arg-package">package<a class="anchor" aria-label="anchor" href="#arg-package"></a></dt>

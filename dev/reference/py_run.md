@@ -89,7 +89,8 @@ py_run_cli(
   uv environment (its packages are then the user's own responsibility).
   `NULL` (default) uses option `giotto.py_python`, either one path for
   every tool or a named list of paths per tool (`name`), and otherwise a
-  uv environment.
+  uv environment. With `RETICULATE_PYTHON` set, reticulate uses that
+  Python and ignores `requirements`; `py_run()` then warns.
 
 - package:
 

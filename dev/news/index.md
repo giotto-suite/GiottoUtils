@@ -16,6 +16,11 @@
 
 ### Changes
 
+- [`py_run()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/py_run.md)
+  warns when `RETICULATE_PYTHON` (or `RETICULATE_PYTHON_ENV`) is set:
+  reticulate then uses that Python and ignores the tool’s requirements.
+  Use `options(giotto.py_python = ...)` to run a tool in an own Python
+  on purpose.
 - `suite_install(ref = "disk_full")` also installs *blosc*, which
   GiottoDisk needs to read Xenium and Atera zarr archives.
 - `suite_install(ref = "disk_full")` also installs *spatialHMRF*, which

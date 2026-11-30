@@ -102,6 +102,8 @@
 <div class="section level3">
 <h3 id="changes-0-2-12">Changes<a class="anchor" aria-label="anchor" href="#changes-0-2-12"></a></h3>
 <ul><li>
+<code><a href="../reference/py_run.html">py_run()</a></code> warns when <code>RETICULATE_PYTHON</code> (or <code>RETICULATE_PYTHON_ENV</code>) is set: reticulate then uses that Python and ignores the tool’s requirements. Use <code>options(giotto.py_python = ...)</code> to run a tool in an own Python on purpose.</li>
+<li>
 <code>suite_install(ref = "disk_full")</code> also installs <em>blosc</em>, which GiottoDisk needs to read Xenium and Atera zarr archives.</li>
 <li>
 <code>suite_install(ref = "disk_full")</code> also installs <em>spatialHMRF</em>, which <code>Giotto::runHMRF()</code> uses for spatial domains.</li>
