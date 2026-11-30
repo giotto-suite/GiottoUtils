@@ -61,7 +61,8 @@ Python installation in option \code{giotto.py_python}.}
 instead of a uv environment (its packages are then the user's own
 responsibility). \code{NULL} (default) uses option \code{giotto.py_python}, either
 one path for every tool or a named list of paths per tool (\code{name}), and
-otherwise a uv environment.}
+otherwise a uv environment. With \code{RETICULATE_PYTHON} set, reticulate
+uses that Python and ignores \code{requirements}; \code{py_run()} then warns.}
 
 \item{package}{logical. \code{TRUE} keeps the namespace of a \code{fun} defined in a
 package (as for \code{\link[callr:r]{callr::r()}}): the worker loads that package, and \code{fun}

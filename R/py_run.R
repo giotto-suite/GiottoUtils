@@ -35,7 +35,8 @@
 #'   instead of a uv environment (its packages are then the user's own
 #'   responsibility). `NULL` (default) uses option `giotto.py_python`, either
 #'   one path for every tool or a named list of paths per tool (`name`), and
-#'   otherwise a uv environment.
+#'   otherwise a uv environment. With `RETICULATE_PYTHON` set, reticulate
+#'   uses that Python and ignores `requirements`; `py_run()` then warns.
 #' @param verbose show the worker's output
 #' @returns The value of `fun`, with attribute `"py_versions"`: the Python
 #'   version and the installed version of each requirement. With
@@ -71,6 +72,7 @@ py_run <- function(fun, args = list(), requirements = character(),
     environment(task) <- globalenv()
     python <- python %null% .py_user_python(name)
     checkmate::assert_string(python, null.ok = TRUE)
+    if (is.null(python)) .py_warn_pinned(requirements, python_version)
     opts <- options()
     targs <- list(fun = fun, args = args, requirements = requirements,
         python_version = python_version, python = python,
@@ -200,6 +202,25 @@ py_run_cli <- function(program, args = character(), requirements,
         writeLines(paste(requirements, collapse = "\n"), f)
     }, silent = TRUE)
     invisible()
+}
+
+# RETICULATE_PYTHON (or RETICULATE_PYTHON_ENV) makes reticulate use that
+# Python and ignore py_require(), also in the worker: say so instead of
+# running the tool without its requirements
+.py_warn_pinned <- function(requirements, python_version) {
+    if (!length(requirements) && is.null(python_version)) return(invisible())
+    pin <- Sys.getenv(c("RETICULATE_PYTHON", "RETICULATE_PYTHON_ENV"))
+    pin <- pin[nzchar(pin)]
+    if (!length(pin)) return(invisible())
+    warning(wrap_txt(sprintf(paste(
+        "[py_run] %s is set (%s), so Python packages are taken from that",
+        "installation and the requirements (%s) are not installed. To use",
+        "that Python on purpose, set options(giotto.py_python =",
+        "\"/path/to/python\") instead; otherwise unset %s."),
+        names(pin)[1], pin[[1]],
+        paste(c(requirements, if (!is.null(python_version))
+            paste0("Python ", python_version)), collapse = ", "),
+        names(pin)[1])), call. = FALSE)
 }
 
 # The user's own Python for a tool, from option giotto.py_python: one path,

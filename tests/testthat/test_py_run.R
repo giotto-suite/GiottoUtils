@@ -6,6 +6,28 @@ test_that("py_run() checks its arguments", {
         "isolate")
 })
 
+test_that("a pinned RETICULATE_PYTHON is reported, not silently used", {
+    old <- Sys.getenv(c("RETICULATE_PYTHON", "RETICULATE_PYTHON_ENV"),
+        unset = NA)
+    on.exit({
+        for (v in names(old)) {
+            if (is.na(old[[v]])) Sys.unsetenv(v) else
+                do.call(Sys.setenv, as.list(old[v]))
+        }
+    }, add = TRUE)
+    Sys.unsetenv(c("RETICULATE_PYTHON", "RETICULATE_PYTHON_ENV"))
+    expect_no_warning(.py_warn_pinned("numpy", NULL))
+    Sys.setenv(RETICULATE_PYTHON = "/my/python")
+    expect_warning(.py_warn_pinned("numpy<2", NULL),
+        "RETICULATE_PYTHON is set \\(/my/python\\).*numpy<2.*giotto.py_python")
+    # nothing to install: nothing ignored
+    expect_no_warning(.py_warn_pinned(character(), NULL))
+    Sys.unsetenv("RETICULATE_PYTHON")
+    Sys.setenv(RETICULATE_PYTHON_ENV = "myenv")
+    expect_warning(.py_warn_pinned(character(), "3.11"),
+        "RETICULATE_PYTHON_ENV is set \\(myenv\\).*Python 3.11")
+})
+
 test_that("an own Python is found per tool or for all tools", {
     old <- options(giotto.py_python = NULL)
     on.exit(options(old), add = TRUE)
