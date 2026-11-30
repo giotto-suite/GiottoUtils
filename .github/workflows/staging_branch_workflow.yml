@@ -48,24 +48,8 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
 
-      - name: Install reticulate and create miniconda
-        run: |
-          Rscript -e "options(repos = c(CRAN = 'https://cran.r-project.org')); install.packages(c('reticulate', 'pdflatex'))"
-          Rscript -e "reticulate::install_miniconda()"
-          Rscript -e "reticulate::conda_create('r-reticulate')"
-          
-          # Get the Python path and set environment variable
-          PYTHON_PATH=$(Rscript -e "cat(reticulate::conda_python('r-reticulate'))")
-          echo "RETICULATE_PYTHON=$PYTHON_PATH" >> $GITHUB_ENV
-          
-          # Print debug info
-          echo "Python path: $PYTHON_PATH"
-          Rscript -e "cat('Conda environments:\n'); print(reticulate::conda_list())"
-        shell: bash
       - name: Run rcmdcheck
         run: |
-          Rscript -e "print(Sys.getenv('RETICULATE_PYTHON'))"
-          Rscript -e "tryCatch({print(reticulate::py_config())}, error = function(e) {print(paste('Error:', e))})"
           Rscript -e "rcmdcheck::rcmdcheck()"
 
   codecov:
@@ -83,10 +67,6 @@ jobs:
       - name: catch R deps not in container
         run: devtools::install_deps()
         shell: Rscript {0}
-      - name: Set RETICULATE_PYTHON environment variable
-        run: |
-          echo "RETICULATE_PYTHON=/opt/miniconda/envs/r-reticulate/bin/python" >> $GITHUB_ENV
-        shell: bash
       - name: Generate coverage report and upload
         run: |
           covr::codecov(
