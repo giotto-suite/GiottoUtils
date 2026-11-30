@@ -53,7 +53,6 @@ jobs:
           Rscript -e "options(repos = c(CRAN = 'https://cran.r-project.org')); install.packages(c('reticulate', 'pdflatex'))"
           Rscript -e "reticulate::install_miniconda()"
           Rscript -e "reticulate::conda_create('r-reticulate')"
-          Rscript -e "reticulate::conda_install(packages = 'scipy', envname = 'r-reticulate')"
           
           # Get the Python path and set environment variable
           PYTHON_PATH=$(Rscript -e "cat(reticulate::conda_python('r-reticulate'))")

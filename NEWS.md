@@ -1,5 +1,8 @@
 # GiottoUtils 0.2.12
 
+## Breaking changes
+- `to_scipy_sparse()` and `from_scipy_sparse()` are removed. Nothing in Giotto Suite used them; reticulate converts sparse matrices to and from scipy itself.
+
 ## New
 - `local_dt_threads()` sets the number of data.table threads until the calling function exits.
 
