@@ -36,9 +36,8 @@ suite_install(
 
 - ref:
 
-  character. Currently one of "main", "R4.4.0", "R4.1.0", "dev", "disk",
-  or "disk_full". These determine which branches to install. See
-  details.
+  character. Currently one of "main", "R4.4.0", "R4.1.0", "dev", or
+  "full". These determine which branches to install. See details.
 
 - dry_run:
 
@@ -78,33 +77,28 @@ requires installation of {Matrix} 1.6-5
 ## ref `"dev"`
 
 This version is ahead of the main version and also chases the latest R
-version.
+version.  
+This is the only ref *GiottoDisk*, *GiottoConnect* and *GiottoLens* are
+compatible with, so requesting any of them with another ref switches to
+this one.  
+`"disk"`, `"giottodisk"` and `"gsource"` are deprecated: they install
+this ref, with a message.
 
-## ref `"disk"`, `giottodisk`, or `gsource`
+## ref `"full"`
 
-The on-disk build set. Installs the `gsource` branches that *GiottoDisk*
-builds against, *GiottoDisk* and *GiottoConnect* from their `dev`
-branches, and *GiottoLens* from its default branch. This is the only ref
-*GiottoDisk*, *GiottoConnect* and *GiottoLens* are compatible with, so
-requesting any of them with another ref switches to this one.  
-*GiottoData* and *GiottoDB* have no `gsource` branch and install from
-their default branch. Neither is part of the *GiottoDisk* dependency
-chain, so they are only installed when asked for by name.
-
-## ref `"disk_full"`
-
-The whole on-disk pipeline, from the same branches as `"disk"`. Adds
+The whole pipeline, from the same branches as `"dev"`. Adds
 *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the
 optional packages that speed up or extend it (*GiottoKernels*,
 *GiottoIngest*, *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*,
 *cosmxscan*, *spatialDWLS*, *spatialHMRF*, *lrmap*, *lrmaprs*,
 *sedonadb* and *blosc*, which reads zarr archives) to `modules`. This is
-everything the Giotto Suite tutorials use.
+everything the Giotto Suite tutorials use.  
+`"disk_full"` is deprecated: it installs this ref, with a message.
 
 ## Non-suite packages
 
-*arrow*, *tilework* and the optional packages listed under `"disk_full"`
-can be requested as `modules` under any ref. With `suite_deps = TRUE`,
+*arrow*, *tilework* and the optional packages listed under `"full"` can
+be requested as `modules` under any ref. With `suite_deps = TRUE`,
 *arrow* and *tilework* are only added automatically for *GiottoDisk*.  
 All but *arrow* install from their r-universe, which serves binaries for
 macOS, Windows and Ubuntu. Other Linux systems build them from source,
@@ -122,11 +116,11 @@ if (FALSE) {
     suite_install()
     suite_install("GiottoClass", ref = "dev")
 
-    # install the on-disk build set
-    suite_install("GiottoDisk", ref = "disk", install_arrow = TRUE)
+    # install GiottoDisk and its dependencies
+    suite_install("GiottoDisk", ref = "dev", install_arrow = TRUE)
 
-    # install the whole on-disk pipeline, with the viewer and speed-ups
-    suite_install(ref = "disk_full", install_arrow = TRUE)
+    # install the whole pipeline, with the viewer and speed-ups
+    suite_install(ref = "full", install_arrow = TRUE)
 
     # install ONLY Giotto, ignoring module dependencies
     # (i.e. GiottoVisuals, GiottoClass, etc)

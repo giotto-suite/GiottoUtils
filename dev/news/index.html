@@ -102,13 +102,19 @@
 <div class="section level3">
 <h3 id="changes-0-2-12">Changes<a class="anchor" aria-label="anchor" href="#changes-0-2-12"></a></h3>
 <ul><li>
+<code><a href="../reference/suite_install.html">suite_install()</a></code> installs the on-disk packages (<em>GiottoDisk</em>, <em>GiottoConnect</em>, <em>GiottoLens</em>) and <code>ref = "full"</code> from the <code>dev</code> branches, now that the on-disk work leads there. <code>"dev"</code> installs Giotto from its new <code>dev</code> branch instead of <code>suite_dev</code>, and <em>GiottoLens</em> from <code>dev</code> instead of its default branch.</li>
+<li>
+<code><a href="../reference/suite_install.html">suite_install()</a></code>’s <code>"disk"</code>, <code>"giottodisk"</code> and <code>"gsource"</code> refs are deprecated: they install the <code>"dev"</code> ref, with a message.</li>
+<li>
+<code>suite_install(ref = "disk_full")</code> is renamed <code>ref = "full"</code>; <code>"disk_full"</code> is deprecated and installs <code>"full"</code>, with a message.</li>
+<li>
 <code><a href="../reference/py_run.html">py_run()</a></code> warns when <code>RETICULATE_PYTHON</code> (or <code>RETICULATE_PYTHON_ENV</code>) is set: reticulate then uses that Python and ignores the tool’s requirements. Use <code>options(giotto.py_python = ...)</code> to run a tool in an own Python on purpose.</li>
 <li>
-<code>suite_install(ref = "disk_full")</code> also installs <em>blosc</em>, which GiottoDisk needs to read Xenium and Atera zarr archives.</li>
+<code>suite_install(ref = "full")</code> also installs <em>blosc</em>, which GiottoDisk needs to read Xenium and Atera zarr archives.</li>
 <li>
-<code>suite_install(ref = "disk_full")</code> also installs <em>spatialHMRF</em>, which <code>Giotto::runHMRF()</code> uses for spatial domains.</li>
+<code>suite_install(ref = "full")</code> also installs <em>spatialHMRF</em>, which <code>Giotto::runHMRF()</code> uses for spatial domains.</li>
 <li>
-<code>suite_install(ref = "disk_full")</code> also installs <em>lrmap</em> and its optional Rust backend <em>lrmaprs</em>, which <code>Giotto::spatCellCellcom()</code> uses for ligand-receptor co-location.</li>
+<code>suite_install(ref = "full")</code> also installs <em>lrmap</em> and its optional Rust backend <em>lrmaprs</em>, which <code>Giotto::spatCellCellcom()</code> uses for ligand-receptor co-location.</li>
 <li>
 <code><a href="../reference/lapply_flex.html">lapply_flex()</a></code> gives each parallel worker at most its share of the session’s data.table threads. A worker session started with data.table’s default (half the cores), so with several workers data.table oversubscribed the CPU and could stall.</li>
 </ul></div>

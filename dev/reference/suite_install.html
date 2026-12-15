@@ -138,8 +138,7 @@ dependency modules</p></dd>
 
 <dt id="arg-ref">ref<a class="anchor" aria-label="anchor" href="#arg-ref"></a></dt>
 <dd><p>character. Currently one of "main", "R4.4.0", "R4.1.0", "dev",
-"disk", or "disk_full". These determine which branches to install. See
-details.</p></dd>
+or "full". These determine which branches to install. See details.</p></dd>
 
 
 <dt id="arg-dry-run">dry_run<a class="anchor" aria-label="anchor" href="#arg-dry-run"></a></dt>
@@ -188,36 +187,28 @@ requires installation of {Matrix} 1.6-5</p>
 
 
 <p>This version is ahead of the main version and also chases the latest R
-version.</p>
+version.<br>
+This is the only ref <em>GiottoDisk</em>, <em>GiottoConnect</em> and <em>GiottoLens</em> are
+compatible with, so requesting any of them with another ref switches to
+this one.<br><code>"disk"</code>, <code>"giottodisk"</code> and <code>"gsource"</code> are deprecated: they install this
+ref, with a message.</p>
     </div>
     <div class="section level2">
-    <h2 id="ref-disk-giottodisk-or-gsource">ref <code>"disk"</code>, <code>giottodisk</code>, or <code>gsource</code><a class="anchor" aria-label="anchor" href="#ref-disk-giottodisk-or-gsource"></a></h2>
+    <h2 id="ref-full-">ref <code>"full"</code><a class="anchor" aria-label="anchor" href="#ref-full-"></a></h2>
 
 
-<p>The on-disk build set. Installs the <code>gsource</code> branches that <em>GiottoDisk</em>
-builds against, <em>GiottoDisk</em> and <em>GiottoConnect</em> from their <code>dev</code> branches,
-and <em>GiottoLens</em> from its default branch. This is the only ref <em>GiottoDisk</em>,
-<em>GiottoConnect</em> and <em>GiottoLens</em> are compatible with, so requesting any of
-them with another ref switches to this one.<br><em>GiottoData</em> and <em>GiottoDB</em> have no <code>gsource</code> branch and install from their
-default branch. Neither is part of the <em>GiottoDisk</em> dependency chain, so
-they are only installed when asked for by name.</p>
-    </div>
-    <div class="section level2">
-    <h2 id="ref-disk-full-">ref <code>"disk_full"</code><a class="anchor" aria-label="anchor" href="#ref-disk-full-"></a></h2>
-
-
-<p>The whole on-disk pipeline, from the same branches as <code>"disk"</code>. Adds
+<p>The whole pipeline, from the same branches as <code>"dev"</code>. Adds
 <em>GiottoData</em>, <em>GiottoDisk</em>, <em>GiottoConnect</em>, <em>GiottoLens</em> and the optional
 packages that speed up or extend it (<em>GiottoKernels</em>, <em>GiottoIngest</em>,
 <em>smotif</em>, <em>smotifrs</em>, <em>edgeicg</em>, <em>edgeicgrs</em>, <em>cosmxscan</em>, <em>spatialDWLS</em>,
 <em>spatialHMRF</em>, <em>lrmap</em>, <em>lrmaprs</em>, <em>sedonadb</em> and <em>blosc</em>, which reads zarr
-archives) to <code>modules</code>. This is everything the Giotto Suite tutorials use.</p>
+archives) to <code>modules</code>. This is everything the Giotto Suite tutorials use.<br><code>"disk_full"</code> is deprecated: it installs this ref, with a message.</p>
     </div>
     <div class="section level2">
     <h2 id="non-suite-packages">Non-suite packages<a class="anchor" aria-label="anchor" href="#non-suite-packages"></a></h2>
 
 
-<p><em>arrow</em>, <em>tilework</em> and the optional packages listed under <code>"disk_full"</code> can
+<p><em>arrow</em>, <em>tilework</em> and the optional packages listed under <code>"full"</code> can
 be requested as <code>modules</code> under any ref. With <code>suite_deps = TRUE</code>, <em>arrow</em>
 and <em>tilework</em> are only added automatically for <em>GiottoDisk</em>.<br>
 All but <em>arrow</em> install from their r-universe, which serves binaries for
@@ -234,11 +225,11 @@ only runs when <em>arrow</em> is missing or lacks zstd and <code>install_arrow =
 <span>    <span class="fu">suite_install</span><span class="op">(</span><span class="op">)</span></span>
 <span>    <span class="fu">suite_install</span><span class="op">(</span><span class="st">"GiottoClass"</span>, ref <span class="op">=</span> <span class="st">"dev"</span><span class="op">)</span></span>
 <span></span>
-<span>    <span class="co"># install the on-disk build set</span></span>
-<span>    <span class="fu">suite_install</span><span class="op">(</span><span class="st">"GiottoDisk"</span>, ref <span class="op">=</span> <span class="st">"disk"</span>, install_arrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>    <span class="co"># install GiottoDisk and its dependencies</span></span>
+<span>    <span class="fu">suite_install</span><span class="op">(</span><span class="st">"GiottoDisk"</span>, ref <span class="op">=</span> <span class="st">"dev"</span>, install_arrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
-<span>    <span class="co"># install the whole on-disk pipeline, with the viewer and speed-ups</span></span>
-<span>    <span class="fu">suite_install</span><span class="op">(</span>ref <span class="op">=</span> <span class="st">"disk_full"</span>, install_arrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>    <span class="co"># install the whole pipeline, with the viewer and speed-ups</span></span>
+<span>    <span class="fu">suite_install</span><span class="op">(</span>ref <span class="op">=</span> <span class="st">"full"</span>, install_arrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span>    <span class="co"># install ONLY Giotto, ignoring module dependencies</span></span>
 <span>    <span class="co"># (i.e. GiottoVisuals, GiottoClass, etc)</span></span>

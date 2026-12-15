@@ -16,18 +16,29 @@
 
 ### Changes
 
+- [`suite_install()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/suite_install.md)
+  installs the on-disk packages (*GiottoDisk*, *GiottoConnect*,
+  *GiottoLens*) and `ref = "full"` from the `dev` branches, now that the
+  on-disk work leads there. `"dev"` installs Giotto from its new `dev`
+  branch instead of `suite_dev`, and *GiottoLens* from `dev` instead of
+  its default branch.
+- [`suite_install()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/suite_install.md)’s
+  `"disk"`, `"giottodisk"` and `"gsource"` refs are deprecated: they
+  install the `"dev"` ref, with a message.
+- `suite_install(ref = "disk_full")` is renamed `ref = "full"`;
+  `"disk_full"` is deprecated and installs `"full"`, with a message.
 - [`py_run()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/py_run.md)
   warns when `RETICULATE_PYTHON` (or `RETICULATE_PYTHON_ENV`) is set:
   reticulate then uses that Python and ignores the tool’s requirements.
   Use `options(giotto.py_python = ...)` to run a tool in an own Python
   on purpose.
-- `suite_install(ref = "disk_full")` also installs *blosc*, which
-  GiottoDisk needs to read Xenium and Atera zarr archives.
-- `suite_install(ref = "disk_full")` also installs *spatialHMRF*, which
+- `suite_install(ref = "full")` also installs *blosc*, which GiottoDisk
+  needs to read Xenium and Atera zarr archives.
+- `suite_install(ref = "full")` also installs *spatialHMRF*, which
   `Giotto::runHMRF()` uses for spatial domains.
-- `suite_install(ref = "disk_full")` also installs *lrmap* and its
-  optional Rust backend *lrmaprs*, which `Giotto::spatCellCellcom()`
-  uses for ligand-receptor co-location.
+- `suite_install(ref = "full")` also installs *lrmap* and its optional
+  Rust backend *lrmaprs*, which `Giotto::spatCellCellcom()` uses for
+  ligand-receptor co-location.
 - [`lapply_flex()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/lapply_flex.md)
   gives each parallel worker at most its share of the session’s
   data.table threads. A worker session started with data.table’s default
