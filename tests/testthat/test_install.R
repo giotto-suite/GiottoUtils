@@ -119,9 +119,9 @@ test_that("tilework and arrow are reachable from any ref", {
     expect_false(any(grepl("tilework", msgs)))
 })
 
-test_that("disk_full installs the pipeline from the dev branches", {
+test_that("full installs the pipeline from the dev branches", {
     msgs <- capture_messages(
-        suite_install(ref = "disk_full", dry_run = TRUE, install_arrow = FALSE)
+        suite_install(ref = "full", dry_run = TRUE, install_arrow = FALSE)
     )
     installs <- grep("install_github|install\\.packages", msgs, value = TRUE)
     github <- c(
@@ -151,11 +151,16 @@ test_that("disk_full installs the pipeline from the dev branches", {
     # case-insensitive like the other refs
     expect_identical(
         capture_messages(
-            suite_install(ref = "DISK_FULL", dry_run = TRUE,
-                install_arrow = FALSE)
+            suite_install(ref = "FULL", dry_run = TRUE, install_arrow = FALSE)
         ),
         msgs
     )
+    # the former name is a deprecated alias
+    old <- capture_messages(
+        suite_install(ref = "disk_full", dry_run = TRUE, install_arrow = FALSE)
+    )
+    expect_match(old[1], "deprecated.*ref = \"full\"")
+    expect_identical(old[-1], msgs)
 })
 
 test_that("GiottoConnect switches to the dev ref and installs after GiottoDisk", {
@@ -168,7 +173,7 @@ test_that("GiottoConnect switches to the dev ref and installs after GiottoDisk",
     expect_match(installs[2], "GiottoClass@dev")
     expect_match(installs[length(installs)], "GiottoConnect@dev")
     msgs <- capture_messages(
-        suite_install(ref = "disk_full", dry_run = TRUE, install_arrow = FALSE)
+        suite_install(ref = "full", dry_run = TRUE, install_arrow = FALSE)
     )
     expect_lt(
         grep("GiottoDisk@dev", msgs), grep("GiottoConnect@dev", msgs)

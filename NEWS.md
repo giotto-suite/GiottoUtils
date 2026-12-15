@@ -7,12 +7,13 @@
 - `local_dt_threads()` sets the number of data.table threads until the calling function exits.
 
 ## Changes
-- `suite_install()` installs the on-disk packages (*GiottoDisk*, *GiottoConnect*, *GiottoLens*) and `ref = "disk_full"` from the `dev` branches, now that the on-disk work leads there. `"dev"` installs Giotto from its new `dev` branch instead of `suite_dev`, and *GiottoLens* from `dev` instead of its default branch.
+- `suite_install()` installs the on-disk packages (*GiottoDisk*, *GiottoConnect*, *GiottoLens*) and `ref = "full"` from the `dev` branches, now that the on-disk work leads there. `"dev"` installs Giotto from its new `dev` branch instead of `suite_dev`, and *GiottoLens* from `dev` instead of its default branch.
 - `suite_install()`'s `"disk"`, `"giottodisk"` and `"gsource"` refs are deprecated: they install the `"dev"` ref, with a message.
+- `suite_install(ref = "disk_full")` is renamed `ref = "full"`; `"disk_full"` is deprecated and installs `"full"`, with a message.
 - `py_run()` warns when `RETICULATE_PYTHON` (or `RETICULATE_PYTHON_ENV`) is set: reticulate then uses that Python and ignores the tool's requirements. Use `options(giotto.py_python = ...)` to run a tool in an own Python on purpose.
-- `suite_install(ref = "disk_full")` also installs *blosc*, which GiottoDisk needs to read Xenium and Atera zarr archives.
-- `suite_install(ref = "disk_full")` also installs *spatialHMRF*, which `Giotto::runHMRF()` uses for spatial domains.
-- `suite_install(ref = "disk_full")` also installs *lrmap* and its optional Rust backend *lrmaprs*, which `Giotto::spatCellCellcom()` uses for ligand-receptor co-location.
+- `suite_install(ref = "full")` also installs *blosc*, which GiottoDisk needs to read Xenium and Atera zarr archives.
+- `suite_install(ref = "full")` also installs *spatialHMRF*, which `Giotto::runHMRF()` uses for spatial domains.
+- `suite_install(ref = "full")` also installs *lrmap* and its optional Rust backend *lrmaprs*, which `Giotto::spatCellCellcom()` uses for ligand-receptor co-location.
 - `lapply_flex()` gives each parallel worker at most its share of the session's data.table threads. A worker session started with data.table's default (half the cores), so with several workers data.table oversubscribed the CPU and could stall.
 
 

@@ -45,7 +45,7 @@ suite_packages <- function(type = "core") {
 #' @param suite_deps logical. Whether to install any potential Giotto Suite
 #' dependency modules
 #' @param ref character. Currently one of "main", "R4.4.0", "R4.1.0", "dev",
-#' or "disk_full". These determine which branches to install. See details.
+#' or "full". These determine which branches to install. See details.
 #' @param dry_run logical. When `TRUE`, only print the install commands instead
 #' of actually running them.
 #' @param install_arrow logical or `NULL`. Whether to (re)install *arrow* with
@@ -70,15 +70,16 @@ suite_packages <- function(type = "core") {
 #' this one.\cr
 #' `"disk"`, `"giottodisk"` and `"gsource"` are deprecated: they install this
 #' ref, with a message.
-#' @section ref `"disk_full"`:
-#' The whole on-disk pipeline, from the same branches as `"dev"`. Adds
+#' @section ref `"full"`:
+#' The whole pipeline, from the same branches as `"dev"`. Adds
 #' *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the optional
 #' packages that speed up or extend it (*GiottoKernels*, *GiottoIngest*,
 #' *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*, *cosmxscan*, *spatialDWLS*,
 #' *spatialHMRF*, *lrmap*, *lrmaprs*, *sedonadb* and *blosc*, which reads zarr
-#' archives) to `modules`. This is everything the Giotto Suite tutorials use.
+#' archives) to `modules`. This is everything the Giotto Suite tutorials use.\cr
+#' `"disk_full"` is deprecated: it installs this ref, with a message.
 #' @section Non-suite packages:
-#' *arrow*, *tilework* and the optional packages listed under `"disk_full"` can
+#' *arrow*, *tilework* and the optional packages listed under `"full"` can
 #' be requested as `modules` under any ref. With `suite_deps = TRUE`, *arrow*
 #' and *tilework* are only added automatically for *GiottoDisk*.\cr
 #' All but *arrow* install from their r-universe, which serves binaries for
@@ -97,8 +98,8 @@ suite_packages <- function(type = "core") {
 #'     # install GiottoDisk and its dependencies
 #'     suite_install("GiottoDisk", ref = "dev", install_arrow = TRUE)
 #'
-#'     # install the whole on-disk pipeline, with the viewer and speed-ups
-#'     suite_install(ref = "disk_full", install_arrow = TRUE)
+#'     # install the whole pipeline, with the viewer and speed-ups
+#'     suite_install(ref = "full", install_arrow = TRUE)
 #'
 #'     # install ONLY Giotto, ignoring module dependencies
 #'     # (i.e. GiottoVisuals, GiottoClass, etc)
@@ -116,9 +117,9 @@ suite_install <- function(
 
     ref <- .guess_ref(ref)
 
-    # disk_full is the dev branches with the whole pipeline as install list
-    if (identical(ref, "disk_full")) {
-        modules <- c(modules, .disk_full_modules)
+    # full is the dev branches with the whole pipeline as install list
+    if (identical(ref, "full")) {
+        modules <- c(modules, .full_modules)
         ref <- "dev"
     }
 
@@ -240,8 +241,14 @@ suite_install <- function(
             "packages now install from ref = \"dev\". Installing \"dev\"."
         ), ref))
         return("dev")
+    } else if (x == "full") {
+        return("full")
     } else if (x == "disk_full") {
-        return("disk_full")
+        message(paste(
+            "[suite_install] ref = \"disk_full\" is deprecated; use",
+            "ref = \"full\". Installing \"full\"."
+        ))
+        return("full")
     } else if (x %in% c("r4.4.0", "r440", "440")) {
         return("R4.4.0")
     } else if (x %in% c("r4.1.0", "r410", "410")) {
@@ -275,8 +282,8 @@ suite_install <- function(
     blosc = "r-universe:cran/blosc"
 )
 
-# added to `modules` by ref = "disk_full"
-.disk_full_modules <- c(
+# added to `modules` by ref = "full"
+.full_modules <- c(
     "GiottoData", "GiottoDisk", "GiottoConnect", "GiottoLens", "GiottoKernels",
     "GiottoIngest", "smotifrs", "smotif", "edgeicgrs", "edgeicg", "cosmxscan",
     "spatialDWLS", "spatialHMRF", "lrmaprs", "lrmap", "sedonadb", "blosc"
