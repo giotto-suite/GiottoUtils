@@ -45,8 +45,7 @@ suite_packages <- function(type = "core") {
 #' @param suite_deps logical. Whether to install any potential Giotto Suite
 #' dependency modules
 #' @param ref character. Currently one of "main", "R4.4.0", "R4.1.0", "dev",
-#' "disk", or "disk_full". These determine which branches to install. See
-#' details.
+#' or "full". These determine which branches to install. See details.
 #' @param dry_run logical. When `TRUE`, only print the install commands instead
 #' of actually running them.
 #' @param install_arrow logical or `NULL`. Whether to (re)install *arrow* with
@@ -65,25 +64,22 @@ suite_packages <- function(type = "core") {
 #' requires installation of \{Matrix\} 1.6-5
 #' @section ref `"dev"`:
 #' This version is ahead of the main version and also chases the latest R
-#' version.
-#' @section ref `"disk"`, `giottodisk`, or `gsource`:
-#' The on-disk build set. Installs the `gsource` branches that *GiottoDisk*
-#' builds against, *GiottoDisk* and *GiottoConnect* from their `dev` branches,
-#' and *GiottoLens* from its default branch. This is the only ref *GiottoDisk*,
-#' *GiottoConnect* and *GiottoLens* are compatible with, so requesting any of
-#' them with another ref switches to this one.\cr
-#' *GiottoData* and *GiottoDB* have no `gsource` branch and install from their
-#' default branch. Neither is part of the *GiottoDisk* dependency chain, so
-#' they are only installed when asked for by name.
-#' @section ref `"disk_full"`:
-#' The whole on-disk pipeline, from the same branches as `"disk"`. Adds
+#' version.\cr
+#' This is the only ref *GiottoDisk*, *GiottoConnect* and *GiottoLens* are
+#' compatible with, so requesting any of them with another ref switches to
+#' this one.\cr
+#' `"disk"`, `"giottodisk"` and `"gsource"` are deprecated: they install this
+#' ref, with a message.
+#' @section ref `"full"`:
+#' The whole pipeline, from the same branches as `"dev"`. Adds
 #' *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the optional
 #' packages that speed up or extend it (*GiottoKernels*, *GiottoIngest*,
 #' *smotif*, *smotifrs*, *edgeicg*, *edgeicgrs*, *cosmxscan*, *spatialDWLS*,
 #' *spatialHMRF*, *lrmap*, *lrmaprs*, *sedonadb* and *blosc*, which reads zarr
-#' archives) to `modules`. This is everything the Giotto Suite tutorials use.
+#' archives) to `modules`. This is everything the Giotto Suite tutorials use.\cr
+#' `"disk_full"` is deprecated: it installs this ref, with a message.
 #' @section Non-suite packages:
-#' *arrow*, *tilework* and the optional packages listed under `"disk_full"` can
+#' *arrow*, *tilework* and the optional packages listed under `"full"` can
 #' be requested as `modules` under any ref. With `suite_deps = TRUE`, *arrow*
 #' and *tilework* are only added automatically for *GiottoDisk*.\cr
 #' All but *arrow* install from their r-universe, which serves binaries for
@@ -99,11 +95,11 @@ suite_packages <- function(type = "core") {
 #'     suite_install()
 #'     suite_install("GiottoClass", ref = "dev")
 #'
-#'     # install the on-disk build set
-#'     suite_install("GiottoDisk", ref = "disk", install_arrow = TRUE)
+#'     # install GiottoDisk and its dependencies
+#'     suite_install("GiottoDisk", ref = "dev", install_arrow = TRUE)
 #'
-#'     # install the whole on-disk pipeline, with the viewer and speed-ups
-#'     suite_install(ref = "disk_full", install_arrow = TRUE)
+#'     # install the whole pipeline, with the viewer and speed-ups
+#'     suite_install(ref = "full", install_arrow = TRUE)
 #'
 #'     # install ONLY Giotto, ignoring module dependencies
 #'     # (i.e. GiottoVisuals, GiottoClass, etc)
@@ -121,20 +117,20 @@ suite_install <- function(
 
     ref <- .guess_ref(ref)
 
-    # disk_full is the disk branches with the whole pipeline as install list
-    if (identical(ref, "disk_full")) {
-        modules <- c(modules, .disk_full_modules)
-        ref <- "disk"
+    # full is the dev branches with the whole pipeline as install list
+    if (identical(ref, "full")) {
+        modules <- c(modules, .full_modules)
+        ref <- "dev"
     }
 
-    # GiottoDisk, GiottoConnect and GiottoLens only build against the disk ref
-    disk_only <- intersect(c("GiottoDisk", "GiottoConnect", "GiottoLens"), modules)
-    if (length(disk_only) && !identical(ref, "disk")) {
+    # GiottoDisk, GiottoConnect and GiottoLens only build against the dev ref
+    dev_only <- intersect(c("GiottoDisk", "GiottoConnect", "GiottoLens"), modules)
+    if (length(dev_only) && !identical(ref, "dev")) {
         vmsg(sprintf(
-            "%s requested. Switching to the \"disk\" ref",
-            paste(disk_only, collapse = " and ")
+            "%s requested. Switching to the \"dev\" ref",
+            paste(dev_only, collapse = " and ")
         ))
-        ref <- "disk"
+        ref <- "dev"
     }
 
     # switch to R4.4.0 branch if user version low
@@ -179,11 +175,10 @@ suite_install <- function(
     vmsg(.is_debug = TRUE, paste0(modules, collapse = "\n"), .prefix = "")
 
     # pick set of repo references
-    ref <- match.arg(ref, c("main", "dev", "disk", "R4.4.0", "R4.1.0"))
+    ref <- match.arg(ref, c("main", "dev", "R4.4.0", "R4.1.0"))
     fullrefs <- switch(ref,
         "main" = .mainrefs,
         "dev" = .devrefs,
-        "disk" = .diskrefs,
         "R4.4.0" = .r440refs,
         "R4.1.0" = .r410refs
     )
@@ -240,9 +235,20 @@ suite_install <- function(
     } else if (x == "dev") {
         return("dev")
     } else if (x %in% c("disk", "giottodisk", "gsource")) {
-        return("disk")
+        # the on-disk work that was staged on gsource now leads on dev
+        message(sprintf(paste(
+            "[suite_install] ref = \"%s\" is deprecated; the on-disk",
+            "packages now install from ref = \"dev\". Installing \"dev\"."
+        ), ref))
+        return("dev")
+    } else if (x == "full") {
+        return("full")
     } else if (x == "disk_full") {
-        return("disk_full")
+        message(paste(
+            "[suite_install] ref = \"disk_full\" is deprecated; use",
+            "ref = \"full\". Installing \"full\"."
+        ))
+        return("full")
     } else if (x %in% c("r4.4.0", "r440", "440")) {
         return("R4.4.0")
     } else if (x %in% c("r4.1.0", "r410", "410")) {
@@ -254,7 +260,7 @@ suite_install <- function(
 
 # non-suite packages installable under any ref. "arrow" is not a GitHub repo
 # and is handled separately by .install_arrow_zstd(). The rest install from
-# r-universe, whose registries build them from the same branches as the disk
+# r-universe, whose registries build them from the same branches as the dev
 # ref, so they need no per-ref entries.
 # The drieslab registry builds tilework from dev until 1.0.1 is on CRAN: main
 # lacks the tile-edge fix (drieslab/tilework#5) that GiottoDisk needs.
@@ -276,8 +282,8 @@ suite_install <- function(
     blosc = "r-universe:cran/blosc"
 )
 
-# added to `modules` by ref = "disk_full"
-.disk_full_modules <- c(
+# added to `modules` by ref = "full"
+.full_modules <- c(
     "GiottoData", "GiottoDisk", "GiottoConnect", "GiottoLens", "GiottoKernels",
     "GiottoIngest", "smotifrs", "smotif", "edgeicgrs", "edgeicg", "cosmxscan",
     "spatialDWLS", "spatialHMRF", "lrmaprs", "lrmap", "sedonadb", "blosc"
@@ -296,23 +302,12 @@ suite_install <- function(
     GiottoUtils = "giotto-suite/GiottoUtils@dev",
     GiottoClass = "giotto-suite/GiottoClass@dev",
     GiottoVisuals = "giotto-suite/GiottoVisuals@dev",
-    Giotto = "giotto-suite/Giotto@suite_dev",
+    Giotto = "giotto-suite/Giotto@dev",
     GiottoData = "giotto-suite/GiottoData@dev",
-    GiottoDB = "giotto-suite/GiottoDB@dev"
-)
-
-# on-disk build set. GiottoDisk's DESCRIPTION Remotes are authoritative for
-# which upstream branches it needs; keep these in sync with it.
-.diskrefs <- c(
-    GiottoUtils = "giotto-suite/GiottoUtils@dev",
-    GiottoClass = "giotto-suite/GiottoClass@gsource",
-    GiottoVisuals = "giotto-suite/GiottoVisuals@gsource",
-    Giotto = "giotto-suite/Giotto@gsource",
-    GiottoData = "giotto-suite/GiottoData", # no gsource branch
-    GiottoDB = "giotto-suite/GiottoDB", # no gsource branch
+    GiottoDB = "giotto-suite/GiottoDB@dev",
     GiottoDisk = "giotto-suite/GiottoDisk@dev",
     GiottoConnect = "giotto-suite/GiottoConnect@dev",
-    GiottoLens = "giotto-suite/GiottoLens"
+    GiottoLens = "giotto-suite/GiottoLens@dev"
 )
 
 .r440refs <- c(
