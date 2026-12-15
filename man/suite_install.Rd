@@ -21,8 +21,7 @@ packages needed for Giotto to run.}
 dependency modules}
 
 \item{ref}{character. Currently one of "main", "R4.4.0", "R4.1.0", "dev",
-"disk", or "disk_full". These determine which branches to install. See
-details.}
+or "disk_full". These determine which branches to install. See details.}
 
 \item{dry_run}{logical. When \code{TRUE}, only print the install commands instead
 of actually running them.}
@@ -65,27 +64,18 @@ Mirrors the main branch, but locks the R version at 4.1.0. This version
 requires installation of \{Matrix\} 1.6-5
 }
 
-\section{ref \code{"dev"}}{
+\section{ref \code{"dev"}, \code{disk}, \code{giottodisk}, or \code{gsource}}{
 
 This version is ahead of the main version and also chases the latest R
-version.
-}
-
-\section{ref \code{"disk"}, \code{giottodisk}, or \code{gsource}}{
-
-The on-disk build set. Installs the \code{gsource} branches that \emph{GiottoDisk}
-builds against, \emph{GiottoDisk} and \emph{GiottoConnect} from their \code{dev} branches,
-and \emph{GiottoLens} from its default branch. This is the only ref \emph{GiottoDisk},
-\emph{GiottoConnect} and \emph{GiottoLens} are compatible with, so requesting any of
-them with another ref switches to this one.\cr
-\emph{GiottoData} and \emph{GiottoDB} have no \code{gsource} branch and install from their
-default branch. Neither is part of the \emph{GiottoDisk} dependency chain, so
-they are only installed when asked for by name.
+version. \emph{GiottoLens} installs from its default branch.\cr
+This is the only ref \emph{GiottoDisk}, \emph{GiottoConnect} and \emph{GiottoLens} are
+compatible with, so requesting any of them with another ref switches to
+this one.
 }
 
 \section{ref \code{"disk_full"}}{
 
-The whole on-disk pipeline, from the same branches as \code{"disk"}. Adds
+The whole on-disk pipeline, from the same branches as \code{"dev"}. Adds
 \emph{GiottoData}, \emph{GiottoDisk}, \emph{GiottoConnect}, \emph{GiottoLens} and the optional
 packages that speed up or extend it (\emph{GiottoKernels}, \emph{GiottoIngest},
 \emph{smotif}, \emph{smotifrs}, \emph{edgeicg}, \emph{edgeicgrs}, \emph{cosmxscan}, \emph{spatialDWLS},
@@ -112,8 +102,8 @@ if (FALSE) {
     suite_install()
     suite_install("GiottoClass", ref = "dev")
 
-    # install the on-disk build set
-    suite_install("GiottoDisk", ref = "disk", install_arrow = TRUE)
+    # install GiottoDisk and its dependencies
+    suite_install("GiottoDisk", ref = "dev", install_arrow = TRUE)
 
     # install the whole on-disk pipeline, with the viewer and speed-ups
     suite_install(ref = "disk_full", install_arrow = TRUE)
