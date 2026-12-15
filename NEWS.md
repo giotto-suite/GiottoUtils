@@ -7,7 +7,7 @@
 - `local_dt_threads()` sets the number of data.table threads until the calling function exits.
 
 ## Changes
-- `suite_install()` installs the on-disk packages (*GiottoDisk*, *GiottoConnect*, *GiottoLens*) and `ref = "disk_full"` from the `dev` branches, now that the on-disk work leads there. `"disk"`, `"giottodisk"` and `"gsource"` are aliases of `"dev"`.
+- `suite_install()` installs the on-disk packages (*GiottoDisk*, *GiottoConnect*, *GiottoLens*) and `ref = "disk_full"` from the `dev` branches, now that the on-disk work leads there. `"disk"`, `"giottodisk"` and `"gsource"` are aliases of `"dev"`, which installs Giotto from its new `dev` branch instead of `suite_dev`.
 - `py_run()` warns when `RETICULATE_PYTHON` (or `RETICULATE_PYTHON_ENV`) is set: reticulate then uses that Python and ignores the tool's requirements. Use `options(giotto.py_python = ...)` to run a tool in an own Python on purpose.
 - `suite_install(ref = "disk_full")` also installs *blosc*, which GiottoDisk needs to read Xenium and Atera zarr archives.
 - `suite_install(ref = "disk_full")` also installs *spatialHMRF*, which `Giotto::runHMRF()` uses for spatial domains.

@@ -287,7 +287,7 @@ suite_install <- function(
     GiottoUtils = "giotto-suite/GiottoUtils@dev",
     GiottoClass = "giotto-suite/GiottoClass@dev",
     GiottoVisuals = "giotto-suite/GiottoVisuals@dev",
-    Giotto = "giotto-suite/Giotto@suite_dev",
+    Giotto = "giotto-suite/Giotto@dev",
     GiottoData = "giotto-suite/GiottoData@dev",
     GiottoDB = "giotto-suite/GiottoDB@dev",
     GiottoDisk = "giotto-suite/GiottoDisk@dev",

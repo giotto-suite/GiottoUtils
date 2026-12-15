@@ -33,7 +33,7 @@ test_that("install modules is working", {
                   install_arrow = FALSE) %>%
         expect_message(regexp = "Switching") %>%
         expect_message(regexp = "GiottoDisk@dev") %>%
-        expect_message(regexp = "Giotto@suite_dev")
+        expect_message(regexp = "Giotto@dev")
 })
 
 test_that("install modules is working", {
@@ -63,7 +63,7 @@ test_that("refs work", {
         expect_message(regexp = "GiottoUtils@dev") %>%
         expect_message(regexp = "GiottoClass@dev") %>%
         expect_message(regexp = "GiottoVisuals@dev") %>%
-        expect_message(regexp = "Giotto@suite_dev") %>%
+        expect_message(regexp = "Giotto@dev") %>%
         expect_message(regexp = "GiottoDisk@dev")
     # the former on-disk refs are aliases of dev
     for (alias in c("disk", "giottodisk", "gsource")) {
@@ -125,7 +125,7 @@ test_that("disk_full installs the pipeline from the dev branches", {
     installs <- grep("install_github|install\\.packages", msgs, value = TRUE)
     github <- c(
         "GiottoUtils@dev", "GiottoClass@dev", "GiottoVisuals@dev",
-        "Giotto@suite_dev", "GiottoData@dev", "GiottoDisk@dev",
+        "Giotto@dev", "GiottoData@dev", "GiottoDisk@dev",
         "GiottoConnect@dev", "giotto-suite/GiottoLens,"
     )
     runiverse <- c(
