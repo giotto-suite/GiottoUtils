@@ -65,10 +65,11 @@ test_that("refs work", {
         expect_message(regexp = "GiottoVisuals@dev") %>%
         expect_message(regexp = "Giotto@dev") %>%
         expect_message(regexp = "GiottoDisk@dev")
-    # the former on-disk refs are aliases of dev
+    # the former on-disk refs are deprecated aliases of dev
     for (alias in c("disk", "giottodisk", "gsource")) {
         suite_install("GiottoClass", ref = alias, suite_deps = FALSE,
                       dry_run = TRUE) %>%
+            expect_message(regexp = "deprecated.*ref = \"dev\"") %>%
             expect_message(regexp = "GiottoClass@dev")
     }
 
@@ -96,7 +97,7 @@ test_that("refs work", {
 })
 
 test_that("tilework and arrow are reachable from any ref", {
-    for (ref in c("main", "dev", "disk", "R4.4.0", "R4.1.0")) {
+    for (ref in c("main", "dev", "R4.4.0", "R4.1.0")) {
         suite_install("tilework", ref = ref, dry_run = TRUE) %>%
             expect_message(regexp = "\"tilework\".*drieslab\\.r-universe")
         expect_no_error(
@@ -126,7 +127,7 @@ test_that("disk_full installs the pipeline from the dev branches", {
     github <- c(
         "GiottoUtils@dev", "GiottoClass@dev", "GiottoVisuals@dev",
         "Giotto@dev", "GiottoData@dev", "GiottoDisk@dev",
-        "GiottoConnect@dev", "giotto-suite/GiottoLens,"
+        "GiottoConnect@dev", "GiottoLens@dev"
     )
     runiverse <- c(
         "tilework", "GiottoKernels", "GiottoIngest", "smotifrs", "smotif",
@@ -180,7 +181,7 @@ test_that("GiottoConnect switches to the dev ref and installs after GiottoDisk",
 test_that("GiottoLens switches to the dev ref", {
     suite_install("GiottoLens", ref = "main", dry_run = TRUE) %>%
         expect_message(regexp = "GiottoLens requested. Switching") %>%
-        expect_message(regexp = "giotto-suite/GiottoLens")
+        expect_message(regexp = "giotto-suite/GiottoLens@dev")
 })
 
 test_that("r-universe installs list the suite universes and CRAN", {

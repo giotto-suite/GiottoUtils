@@ -64,13 +64,15 @@ Mirrors the main branch, but locks the R version at 4.1.0. This version
 requires installation of \{Matrix\} 1.6-5
 }
 
-\section{ref \code{"dev"}, \code{disk}, \code{giottodisk}, or \code{gsource}}{
+\section{ref \code{"dev"}}{
 
 This version is ahead of the main version and also chases the latest R
-version. \emph{GiottoLens} installs from its default branch.\cr
+version.\cr
 This is the only ref \emph{GiottoDisk}, \emph{GiottoConnect} and \emph{GiottoLens} are
 compatible with, so requesting any of them with another ref switches to
-this one.
+this one.\cr
+\code{"disk"}, \code{"giottodisk"} and \code{"gsource"} are deprecated: they install this
+ref, with a message.
 }
 
 \section{ref \code{"disk_full"}}{

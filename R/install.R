@@ -62,12 +62,14 @@ suite_packages <- function(type = "core") {
 #' @section ref `"R4.1.0"`, `r410`, or `410`:
 #' Mirrors the main branch, but locks the R version at 4.1.0. This version
 #' requires installation of \{Matrix\} 1.6-5
-#' @section ref `"dev"`, `disk`, `giottodisk`, or `gsource`:
+#' @section ref `"dev"`:
 #' This version is ahead of the main version and also chases the latest R
-#' version. *GiottoLens* installs from its default branch.\cr
+#' version.\cr
 #' This is the only ref *GiottoDisk*, *GiottoConnect* and *GiottoLens* are
 #' compatible with, so requesting any of them with another ref switches to
-#' this one.
+#' this one.\cr
+#' `"disk"`, `"giottodisk"` and `"gsource"` are deprecated: they install this
+#' ref, with a message.
 #' @section ref `"disk_full"`:
 #' The whole on-disk pipeline, from the same branches as `"dev"`. Adds
 #' *GiottoData*, *GiottoDisk*, *GiottoConnect*, *GiottoLens* and the optional
@@ -229,8 +231,14 @@ suite_install <- function(
     x <- tolower(ref)
     if (x == "main") {
         return("main")
-    } else if (x %in% c("dev", "disk", "giottodisk", "gsource")) {
+    } else if (x == "dev") {
+        return("dev")
+    } else if (x %in% c("disk", "giottodisk", "gsource")) {
         # the on-disk work that was staged on gsource now leads on dev
+        message(sprintf(paste(
+            "[suite_install] ref = \"%s\" is deprecated; the on-disk",
+            "packages now install from ref = \"dev\". Installing \"dev\"."
+        ), ref))
         return("dev")
     } else if (x == "disk_full") {
         return("disk_full")
@@ -292,7 +300,7 @@ suite_install <- function(
     GiottoDB = "giotto-suite/GiottoDB@dev",
     GiottoDisk = "giotto-suite/GiottoDisk@dev",
     GiottoConnect = "giotto-suite/GiottoConnect@dev",
-    GiottoLens = "giotto-suite/GiottoLens"
+    GiottoLens = "giotto-suite/GiottoLens@dev"
 )
 
 .r440refs <- c(
