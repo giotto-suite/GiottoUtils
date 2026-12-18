@@ -34,7 +34,7 @@ message}
 \code{"error"} (default), \code{"warning"}, \code{"message"}, or \code{"none"} to report
 nothing. Every level but \code{"error"} returns \code{FALSE}, so the caller can
 fall back. An installed package below a requested version is reported at
-the same level, except that \code{"error"} reports it as a warning.}
+the same level.}
 
 \item{once}{logical. When \code{TRUE}, a warning or message is shown once per
 session for these packages, through \code{rlang}'s \code{.frequency = "once"}.
