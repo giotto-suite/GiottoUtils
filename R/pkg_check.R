@@ -95,7 +95,7 @@ new_github_ver_avail <- function(url, current_ver = NULL) {
 #' `"error"` (default), `"warning"`, `"message"`, or `"none"` to report
 #' nothing. Every level but `"error"` returns `FALSE`, so the caller can
 #' fall back. An installed package below a requested version is reported at
-#' the same level, except that `"error"` reports it as a warning.
+#' the same level.
 #' @param once logical. When `TRUE`, a warning or message is shown once per
 #' session for these packages, through `rlang`'s `.frequency = "once"`.
 #' Errors are always raised.
@@ -287,9 +287,7 @@ package_check <- function(
     version_fail_dt <- repos_dt[(!version_ok), ]
     install_dt <- repos_dt[(missing), ]
 
-    # a version shortfall never errors: the package is there and may work
-    version_level <- if (on_missing == "error") "warning" else on_missing
-    .package_version_warning(version_fail_dt, version_level, once)
+    .package_version_warning(version_fail_dt, on_missing, once)
 
     .package_missing_error(install_dt, custom_msg, on_missing, once)
 

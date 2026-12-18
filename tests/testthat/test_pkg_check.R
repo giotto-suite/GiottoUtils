@@ -95,7 +95,7 @@ test_that("r-universe packages point at the universe with CRAN for deps", {
     )
     package_check("GiottoUtils",
         repository = "r-universe:giotto-suite/GiottoUtils>=1000") |>
-        expect_warning()
+        expect_error()
 })
 
 test_that("r-universe inputs without an owner error", {
@@ -122,7 +122,10 @@ test_that("on_missing levels signal their condition and return FALSE", {
 
 test_that("a version shortfall is reported at the on_missing level", {
     req <- "CRAN:data.table>=1000"
-    expect_warning(package_check("data.table", repository = req))
+    expect_error(package_check("data.table", repository = req),
+        regexp = "is required")
+    expect_warning(package_check("data.table", repository = req,
+        on_missing = "warning"))
     expect_message(
         r <- package_check("data.table", repository = req,
             on_missing = "message"),
@@ -194,8 +197,8 @@ test_that("package name and version parsing works", {
 
 test_that("version requirement works", {
     package_check("GiottoUtils") |> expect_no_condition()
-    package_check("GiottoUtils", repository = "github:giotto-suite/GiottoUtils>=1000") |> expect_warning()
-    package_check("data.table", repository = "CRAN:data.table>=1000") |> expect_warning()
+    package_check("GiottoUtils", repository = "github:giotto-suite/GiottoUtils>=1000") |> expect_error()
+    package_check("data.table", repository = "CRAN:data.table>=1000") |> expect_error()
     package_check("data.table", repository = "CRAN:data.table<1000") |> expect_no_warning()
     package_check("data.table", repository = "CRAN:data.table>=0.0.1") |> expect_no_condition()
 })

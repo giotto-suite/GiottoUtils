@@ -1,3 +1,9 @@
+# GiottoUtils 0.2.13
+
+## Changes
+- `package_check()` errors when an installed package is below the requested version and `on_missing = "error"` (the default). It warned before, so a caller could not require a version.
+
+
 # GiottoUtils 0.2.12
 
 ## Breaking changes
