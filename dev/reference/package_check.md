@@ -52,7 +52,7 @@ package_check(
   `"warning"`, `"message"`, or `"none"` to report nothing. Every level
   but `"error"` returns `FALSE`, so the caller can fall back. An
   installed package below a requested version is reported at the same
-  level, except that `"error"` reports it as a warning.
+  level.
 
 - once:
 
