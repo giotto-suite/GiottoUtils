@@ -58,7 +58,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">GiottoUtils</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.2.13</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.2.14</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -104,6 +104,15 @@
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>numeric</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>When <code>giotto.cores</code> is not set, the count starts from the cores
+the R process may use: <code>parallelly::availableCores()</code> when <em>parallelly</em> is
+installed, which respects scheduler allocations (SLURM, PBS, SGE, LSF),
+container CPU limits and <code>mc.cores</code>; otherwise <code><a href="https://rdrr.io/r/parallel/detectCores.html" class="external-link">parallel::detectCores()</a></code>,
+which counts the machine's cores. Two are left free and the result is
+capped at <code>max_cores</code>. Set <code>options(giotto.cores = n)</code> to choose the count.</p>
     </div>
 
     <div class="section level2">

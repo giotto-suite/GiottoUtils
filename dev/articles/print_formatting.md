@@ -153,7 +153,7 @@ specific path to the logfile is stored within the
 vmsg(.v = "log", "Write this to a logfile in tempdir")
 ```
 
-    ## Logging to:/tmp/RtmpyMXSsQ/giotto_20261218_1.txt
+    ## Logging to:/tmp/RtmpfZfpwA/giotto_20261225_1.txt
 
 To read the log items, use
 [`giottoReadLog()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/giottoReadLog.md).
@@ -163,7 +163,7 @@ To read the log items, use
 giottoReadLog()
 ```
 
-    ## [1] " (2026-12-18 03:59:47) Write this to a logfile in tempdir"
+    ## [1] " (2026-12-25 19:42:41) Write this to a logfile in tempdir"
 
 You can start a new logfile using
 [`giottoNewLog()`](https://giotto-suite.github.io/GiottoUtils/dev/reference/giottoNewLog.md)
@@ -233,17 +233,17 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] GiottoUtils_0.2.13 BiocStyle_2.40.0  
+    ## [1] GiottoUtils_0.2.14 BiocStyle_2.40.0  
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] vctrs_0.7.4         cli_3.6.6           knitr_1.52         
-    ##  [4] rlang_1.3.0         xfun_0.63           otel_0.3.0         
+    ##  [1] vctrs_0.7.4         cli_3.6.6           knitr_1.53         
+    ##  [4] rlang_1.3.0         xfun_0.64           otel_0.3.0         
     ##  [7] textshaping_1.1.0   data.table_1.18.6.1 gtools_3.9.5       
-    ## [10] jsonlite_2.0.0      glue_1.8.1          backports_1.5.1    
+    ## [10] jsonlite_2.1.0      glue_1.8.1          backports_1.5.1    
     ## [13] htmltools_0.5.9     ragg_1.6.0          sass_0.5.0         
-    ## [16] rmarkdown_2.32      evaluate_1.0.5      jquerylib_0.1.4    
+    ## [16] rmarkdown_2.33      evaluate_1.0.5      jquerylib_0.1.4    
     ## [19] fastmap_1.2.0       yaml_2.3.12         lifecycle_1.0.5    
-    ## [22] bookdown_0.48       BiocManager_1.30.27 compiler_4.6.2     
+    ## [22] bookdown_0.48       BiocManager_1.30.28 compiler_4.6.2     
     ## [25] fs_2.1.0            systemfonts_1.3.6   digest_0.6.39      
     ## [28] R6_2.6.1            pillar_1.11.1       parallel_4.6.2     
     ## [31] magrittr_2.0.5      checkmate_2.3.4     bslib_0.12.0       
