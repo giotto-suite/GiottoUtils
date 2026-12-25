@@ -1,6 +1,6 @@
 Package: GiottoUtils
 Title: Giotto Suite Utilities
-Version: 0.2.13
+Version: 0.2.14
 Authors@R: c(
 	person("Ruben", "Dries", email = "rubendries@gmail.com",
 		 role = c("aut", "cre"), comment = c(ORCID = "0000-0001-7650-7754")),
@@ -31,6 +31,7 @@ Imports:
     lifecycle,
     magrittr,
     methods,
+    parallel,
     progressr,
     rlang,
     R.utils,
@@ -46,7 +47,7 @@ Suggests:
     future.apply,
     Matrix,
     knitr,
-    parallel,
+    parallelly,
     remotes,
     RColorBrewer,
     reticulate,
