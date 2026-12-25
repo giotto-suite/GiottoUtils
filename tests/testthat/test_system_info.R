@@ -21,6 +21,19 @@
 #   }
 # })
 
+# determine_cores ####
+
+test_that("determine_cores counts the cores the process may use", {
+    skip_if_not_installed("parallelly")
+    # parallelly honours mc.cores; 3 allowed, minus the two left free
+    gwith_options(list(giotto.cores = NA, mc.cores = 3L), {
+        expect_equal(determine_cores(), 1)
+    })
+    gwith_options(list(giotto.cores = 4L), {
+        expect_equal(determine_cores(), 4L)
+    })
+})
+
 # keep_awake ####
 
 # Tests that hold a real assertion must never run on a machine we do not own:

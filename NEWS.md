@@ -1,3 +1,9 @@
+# GiottoUtils 0.2.14
+
+## Changes
+- `determine_cores()` counts the cores the R process may use with *parallelly* when it is installed, so a scheduler job or container gets threads for its allocation rather than for the whole machine. Without *parallelly* it counts the machine's cores as before.
+
+
 # GiottoUtils 0.2.13
 
 ## Changes

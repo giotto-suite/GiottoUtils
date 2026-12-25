@@ -16,6 +16,14 @@ numeric
 \description{
 guesses how many cores to use
 }
+\details{
+When \code{giotto.cores} is not set, the count starts from the cores
+the R process may use: \code{parallelly::availableCores()} when \emph{parallelly} is
+installed, which respects scheduler allocations (SLURM, PBS, SGE, LSF),
+container CPU limits and \code{mc.cores}; otherwise \code{parallel::detectCores()},
+which counts the machine's cores. Two are left free and the result is
+capped at \code{max_cores}. Set \code{options(giotto.cores = n)} to choose the count.
+}
 \examples{
 determine_cores()
 }

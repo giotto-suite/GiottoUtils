@@ -1,5 +1,11 @@
 #' @title determine_cores
 #' @description guesses how many cores to use
+#' @details When `giotto.cores` is not set, the count starts from the cores
+#' the R process may use: `parallelly::availableCores()` when *parallelly* is
+#' installed, which respects scheduler allocations (SLURM, PBS, SGE, LSF),
+#' container CPU limits and `mc.cores`; otherwise `parallel::detectCores()`,
+#' which counts the machine's cores. Two are left free and the result is
+#' capped at `max_cores`. Set `options(giotto.cores = n)` to choose the count.
 #' @return numeric
 #' @keywords internal
 #' @examples
@@ -12,8 +18,11 @@ determine_cores <- function(
     if (is.na(cores) ||
         !is.numeric(cores) ||
         (is.numeric(cores) && cores <= 0)) {
-        package_check("parallel")
-        cores <- parallel::detectCores()
+        cores <- if (requireNamespace("parallelly", quietly = TRUE)) {
+            unname(parallelly::availableCores())
+        } else {
+            parallel::detectCores()
+        }
 
         if (cores <= 2) {
             cores <- ifelse(cores < min_cores, cores, min_cores)
